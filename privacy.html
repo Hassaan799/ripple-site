@@ -35,7 +35,7 @@
 
         <p class="label">Privacy</p>
         <h1>Privacy policy</h1>
-        <p class="updated">Last updated 5 November 2026</p>
+        <p class="updated">Last updated 9 December 2026</p>
         <p>Ripple is built to keep your music on your Mac. This page explains exactly what the Ripple app and this website do with data, and what goes to the few services Ripple relies on.</p>
 
         <h2>Who is responsible</h2>
@@ -45,16 +45,23 @@
         <p>To animate the Blob and Glass bars modes, Ripple analyses the sound of the audio source you choose in real time, on your Mac: Spotify, Apple Music, or — if you pick "All Mac audio" in Settings — everything your Mac is playing, which can include video and call audio. Audio is never recorded, saved or uploaded, and Ripple does not use your microphone. macOS asks for your permission (Screen &amp; System Audio Recording) before this works; Ripple uses it only for the audio source you chose and does not read or save screen images.</p>
 
         <h2>What's playing</h2>
-        <p>With your permission (macOS Automation), Ripple reads the current song's title, artist, album, artwork and playback position from the Spotify or Music app on your Mac, and sends playback commands when you use its controls. This stays on your Mac, with two exceptions: lyrics (below), and for Spotify, the cover image is downloaded from Spotify's servers, which see your IP address. Apple Music artwork is read from the Music app on your Mac.</p>
+        <p>With your permission (macOS Automation), Ripple reads the current song's title, artist, album, artwork and playback position from the Spotify or Music app on your Mac, and sends playback commands when you use its controls. This stays on your Mac, with these exceptions: lyrics (below); for Spotify, the cover image is downloaded from Spotify's servers, which see your IP address; and the lock-screen player looks up whether a song is marked explicit (below). Apple Music artwork is read from the Music app on your Mac.</p>
+        <p>To show the explicit badge on the lock-screen player, Ripple sends the song's artist and title to Apple's public <a href="https://performance-partners.apple.com/search-api">iTunes Search API</a> and reads the explicit flag from the result. No account, cookie or identifier is sent; Apple sees your IP address.</p>
 
         <h2>Lyrics</h2>
-        <p>To show timed lyrics, Ripple sends the song's title, artist, album and length to <a href="https://lrclib.net">LRCLIB</a>, a free public lyrics service, and receives the lyrics back. Like any web service, LRCLIB also sees your IP address. No account or personal identifier is sent.</p>
+        <p>To show lyrics in time with the music, Ripple looks up each song you play, while it plays, in up to three free sources at once. It sends only details about the song, never your name, account, email or any identifier for you or your Mac. Like any web service, each source also sees your IP address.</p>
+        <ul>
+          <li><a href="https://lrclib.net">LRCLIB</a>, a free public lyrics service: the song's title, artist, album and length, for line-by-line timed lyrics.</li>
+          <li>The <a href="https://github.com/amll-dev/amll-ttml-db">AMLL lyrics database</a>, a free community collection of word-timed lyrics stored on GitHub: when the song plays in Spotify, Ripple downloads the file named after the song's Spotify track ID (for example 4bdzlt280luOgFi0ZlkTvR) from GitHub's servers (raw.githubusercontent.com). It may also request a file named after a NetEase song number found in the search below.</li>
+          <li><a href="https://music.163.com">NetEase Cloud Music</a>, a music service run by NetEase in China: the song's title and main artist, to search for the song, then the NetEase song number of up to three matching results, to fetch word-by-word timed lyrics. These requests go to NetEase's servers in China.</li>
+        </ul>
+        <p>Word-timed lyrics, where found, replace LRCLIB's line timing so each word lights up as it is sung. Ripple keeps the last few songs' lyrics in memory while it runs and does not save them.</p>
 
         <h2>Spotify account (optional)</h2>
         <p>If you choose to connect your Spotify account, it's used only for the heart button (adding or removing a song from your Liked Songs). Sign-in happens on Spotify's own page; Ripple stores the resulting access tokens in your Mac's Keychain and talks directly to Spotify. Spotify's own privacy policy applies to your Spotify account.</p>
 
         <h2>Licenses and purchases</h2>
-        <p>Purchases are handled by Lemon Squeezy, which sells Ripple as our reseller (merchant of record) and processes your payment, billing and tax details under <a href="https://www.lemonsqueezy.com/privacy">its own privacy policy</a>. We receive your name, email address, country and order details from Lemon Squeezy so we can provide support and refunds. We never see your full card details.</p>
+        <p>Payments are processed by <a href="https://stripe.com">Stripe</a>, which handles your payment, billing and tax details under <a href="https://stripe.com/privacy">its own privacy policy</a>. We receive your name, email address, country and order details from Stripe so we can provide support and refunds. We never see your full card details.</p>
         <p>To check that a subscription is active, the Ripple app sends your license key and this Mac's name (for example "Hassaan's MacBook Pro", so you can tell your Macs apart) to Lemon Squeezy when you activate it; later checks send the key and an activation ID — about once a day, and when you deactivate this Mac. Ripple stores the key and check times in your Mac's Keychain.</p>
         <p>The 7-day free trial is tracked only on your Mac, in the Keychain. Starting it sends nothing anywhere.</p>
 
@@ -65,13 +72,14 @@
         <p>This website uses no cookies, analytics, tracking or advertising, and loads nothing from other companies. It is hosted on GitHub Pages; GitHub processes technical data such as your IP address to deliver the pages, as described in <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</p>
 
         <h2>Recipients and transfers</h2>
-        <p>Data leaves your Mac only to these services: Lemon Squeezy and its parent company Stripe (purchases and license checks), GitHub (hosting this website), Google (our email provider, for support emails you send us), LRCLIB (lyrics) and Spotify (artwork, and your Liked Songs if you connect your account). Lemon Squeezy, Stripe, GitHub, Google and Spotify may process data in the United States; where they do, they rely on the EU–US Data Privacy Framework or the European Commission's standard contractual clauses.</p>
+        <p>Data leaves your Mac only to these services: Stripe (payments), Lemon Squeezy (license checks), GitHub (hosting this website, and the AMLL lyrics files), Google (our email provider, for support emails you send us), LRCLIB and NetEase Cloud Music (lyrics), Apple (the explicit badge) and Spotify (artwork, and your Liked Songs if you connect your account). Stripe, Lemon Squeezy, GitHub, Google, Apple and Spotify may process data in the United States; where they do, they rely on the EU–US Data Privacy Framework or the European Commission's standard contractual clauses.</p>
+        <p>NetEase Cloud Music is in China, which the EU has not found to give an equivalent level of data protection. What goes there is the title and artist of the song you are playing and your IP address, at the moment you play it; Ripple sends no name, account or other identifier.</p>
 
         <h2>Legal basis and retention</h2>
         <ul>
-          <li>Purchases, license activation and checks: performing our contract with you (Art. 6(1)(b) GDPR). Lemon Squeezy keeps license and activation records while your license exists.</li>
+          <li>Purchases, license activation and checks: performing our contract with you (Art. 6(1)(b) GDPR). Stripe keeps payment records as the law requires; Lemon Squeezy keeps license and activation records while your license exists.</li>
           <li>Invoices: legal obligation (Art. 6(1)(c)), kept for as long as Austrian tax law requires (generally 7 years).</li>
-          <li>Lyrics and Spotify artwork lookups: our legitimate interest in providing the features you use (Art. 6(1)(f)); nothing is stored by us.</li>
+          <li>Lyrics, explicit-badge and Spotify artwork lookups: our legitimate interest in providing the features you use (Art. 6(1)(f)); nothing is stored by us.</li>
           <li>Support emails: our legitimate interest in answering you (Art. 6(1)(f)); kept while needed to help you, then deleted.</li>
           <li>Website server logs: GitHub's legitimate interest in delivering and securing the site (Art. 6(1)(f)).</li>
         </ul>
