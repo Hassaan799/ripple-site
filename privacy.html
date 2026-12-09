@@ -35,7 +35,7 @@
 
         <p class="label">Privacy</p>
         <h1>Privacy policy</h1>
-        <p class="updated">Last updated 5 November 2026</p>
+        <p class="updated">Last updated 9 December 2026</p>
         <p>Ripple is built to keep your music on your Mac. This page explains exactly what the Ripple app and this website do with data, and what goes to the few services Ripple relies on.</p>
 
         <h2>Who is responsible</h2>
@@ -54,8 +54,8 @@
         <p>If you choose to connect your Spotify account, it's used only for the heart button (adding or removing a song from your Liked Songs). Sign-in happens on Spotify's own page; Ripple stores the resulting access tokens in your Mac's Keychain and talks directly to Spotify. Spotify's own privacy policy applies to your Spotify account.</p>
 
         <h2>Licenses and purchases</h2>
-        <p>Purchases are handled by Lemon Squeezy, which sells Ripple as our reseller (merchant of record) and processes your payment, billing and tax details under <a href="https://www.lemonsqueezy.com/privacy">its own privacy policy</a>. We receive your name, email address, country and order details from Lemon Squeezy so we can provide support and refunds. We never see your full card details.</p>
-        <p>To check that a subscription is active, the Ripple app sends your license key and this Mac's name (for example "Hassaan's MacBook Pro", so you can tell your Macs apart) to Lemon Squeezy when you activate it; later checks send the key and an activation ID — about once a day, and when you deactivate this Mac. Ripple stores the key and check times in your Mac's Keychain.</p>
+        <p>Purchases are handled by Stripe, which sells Ripple as our reseller (merchant of record) and processes your payment, billing and tax details under <a href="https://stripe.com/privacy">its own privacy policy</a>. We receive your name, email address, country and order details from Stripe so we can provide support and refunds. We never see your full card details.</p>
+        <p>To check that a subscription is active, the Ripple app sends your license key and this Mac's name (for example "Hassaan's MacBook Pro", so you can tell your Macs apart) to Ripple's license server when you activate it; later checks send the key and an activation ID — about once a day, and when you deactivate this Mac. The server is hosted by Vercel and keeps no records of its own: it saves your key, activation IDs and Mac names with your subscription at Stripe, and Vercel keeps short technical request logs. Ripple stores the key and check times in your Mac's Keychain. After checkout, the thank-you page fetches your key from the same server.</p>
         <p>The 7-day free trial is tracked only on your Mac, in the Keychain. Starting it sends nothing anywhere.</p>
 
         <h2>Diagnostic reports</h2>
@@ -65,11 +65,11 @@
         <p>This website uses no cookies, analytics, tracking or advertising, and loads nothing from other companies. It is hosted on GitHub Pages; GitHub processes technical data such as your IP address to deliver the pages, as described in <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</p>
 
         <h2>Recipients and transfers</h2>
-        <p>Data leaves your Mac only to these services: Lemon Squeezy and its parent company Stripe (purchases and license checks), GitHub (hosting this website), Google (our email provider, for support emails you send us), LRCLIB (lyrics) and Spotify (artwork, and your Liked Songs if you connect your account). Lemon Squeezy, Stripe, GitHub, Google and Spotify may process data in the United States; where they do, they rely on the EU–US Data Privacy Framework or the European Commission's standard contractual clauses.</p>
+        <p>Data leaves your Mac only to these services: Stripe (purchases and license records), Vercel (hosting Ripple's license server), GitHub (hosting this website), Google (our email provider, for support emails you send us), LRCLIB (lyrics) and Spotify (artwork, and your Liked Songs if you connect your account). Stripe, Vercel, GitHub, Google and Spotify may process data in the United States; where they do, they rely on the EU–US Data Privacy Framework or the European Commission's standard contractual clauses.</p>
 
         <h2>Legal basis and retention</h2>
         <ul>
-          <li>Purchases, license activation and checks: performing our contract with you (Art. 6(1)(b) GDPR). Lemon Squeezy keeps license and activation records while your license exists.</li>
+          <li>Purchases, license activation and checks: performing our contract with you (Art. 6(1)(b) GDPR). Stripe keeps license and activation records with your subscription while it exists.</li>
           <li>Invoices: legal obligation (Art. 6(1)(c)), kept for as long as Austrian tax law requires (generally 7 years).</li>
           <li>Lyrics and Spotify artwork lookups: our legitimate interest in providing the features you use (Art. 6(1)(f)); nothing is stored by us.</li>
           <li>Support emails: our legitimate interest in answering you (Art. 6(1)(f)); kept while needed to help you, then deleted.</li>
