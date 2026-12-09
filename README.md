@@ -23,9 +23,8 @@ Publish by committing and pushing `main`; GitHub Pages updates within a few minu
 Before switching on checkout, confirm in Stripe that Managed Payments is on (the site
 names Stripe as reseller and merchant of record), that prices are **tax-inclusive** (the site
 says "Prices include VAT where applicable"), and that each Payment Link redirects to
-`thanks.html?session_id={CHECKOUT_SESSION_ID}`. `thanks.html` also needs the licence server's
-claim address in place of `[[OWNER-CLAIMURL]]` (see `server/README.md` in the app repo);
-`scripts/check.py` fails until it is filled in.
+`thanks.html?session_id={CHECKOUT_SESSION_ID}`. `thanks.html` asks the licence server at
+`https://ripple-license.vercel.app/api/claim` for the key (see `server/README.md` in the app repo).
 
 Until checkout and a notarized download exist, these are disabled
 `<a class="button is-soon" aria-disabled="true">` elements in `index.html`
