@@ -1,8 +1,13 @@
 # Ripple website
 
 Static site for Ripple, published with GitHub Pages at
-https://hassaan799.github.io/ripple-site/. Plain HTML, one stylesheet
-(`assets/style.css`) and one small script (`assets/blob.js`). Nothing to install or build.
+https://hassaan799.github.io/ripple-site/. Plain HTML and CSS, no build step.
+
+- `assets/style.css`: every page. `assets/home.css`: the home page on top of it.
+- `assets/home.js`: the home page scene. Scrolling moves into the photographed MacBook's
+  screen, through five lines of lyrics, to the lock screen and back out. The timeline is
+  described above `draw()`; the three made-up songs and their colours are in `SONGS`.
+- `assets/fonts/inter.woff2`: Inter (SIL Open Font License), for visitors without San Francisco.
 
 ## Before every publish
 
@@ -12,7 +17,7 @@ python3 scripts/check.py
 
 It must print `OK`. It fails on broken links, root-absolute paths (the site lives
 under `/ripple-site/`, so links must be relative), anything loaded from another
-server (no web fonts, analytics or CDNs — this keeps the site cookie-free), images
+server (no remote fonts, analytics or CDNs — this keeps the site cookie-free), images
 without alt text, and unfilled owner details (`[[OWNER-…]]`). Use `--draft` while
 details are still missing. `python3 -m unittest scripts/test_check.py` tests the checker.
 
@@ -28,7 +33,7 @@ says "Prices include VAT where applicable"), and that each Payment Link redirect
 
 Until checkout and a notarized download exist, these are disabled
 `<a class="button is-soon" aria-disabled="true">` elements in `index.html`
-(hero download button and both pricing cards). To switch one on: add
+(hero download button and both prices). To switch one on: add
 `href="<URL>"`, remove `is-soon` and `aria-disabled`, and change the text
 ("Download for Mac", "Start monthly", "Start yearly").
 
@@ -39,12 +44,20 @@ Name, address and email appear in `impressum.html`, `contact.html`,
 
 ## Images
 
-`scripts/make_images.py` rebuilds `assets/img/` from the app repo's
-`Branding/screenshots/` (resizes, blurs the album cover, makes icons and the
-share image). Never use the lock-screen preview screenshot or real album art.
+`scripts/make_images.py` rebuilds the photos, covers and icons in `assets/img/`. The
+MacBook photo (NHN) and the covers (Craig Melville, Alexander X., Rod Long) are free for
+commercial use under the Unsplash License. `og.png`, the share image, is a 1200 x 630
+screenshot of the top of the home page.
+
+- Apple only allows a real photo of a Mac here, never a drawing or Apple's own pictures.
+  Keep the trademark line in the footer.
+- Never use real album art, real lyrics, or a screenshot that shows someone's desktop.
+- If the photo changes, update its crop and screen corners in both `make_images.py` and `home.js`.
+- The screens are simulated. When real captures of Ripple replace them, change the line in
+  the home page footer.
 
 ## Changing styles or the script
 
-Pages load `assets/style.css?v=N` and `assets/blob.js?v=N`. After editing either file,
+Pages load `assets/style.css?v=N`; the home page also loads `assets/home.css?v=N` and `assets/home.js?v=N`. After editing one of them,
 bump the number in every page (e.g. `sed -i '' 's/style.css?v=1/style.css?v=2/' *.html`)
 so returning visitors don't keep a cached old copy.
