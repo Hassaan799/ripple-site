@@ -14,13 +14,14 @@
   <link rel="icon" href="assets/img/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="assets/style.css?v=3">
-  <link rel="stylesheet" href="assets/home.css?v=1">
+  <link rel="stylesheet" href="assets/home.css?v=2">
 </head>
 <body class="home">
-  <a class="skip" href="#players">Skip to content</a>
+  <a class="skip" href="#features">Skip to content</a>
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="Ripple home"><img src="assets/img/mark.svg" alt="" role="presentation" width="30" height="30"><span>Ripple</span></a>
     <nav class="site-nav" aria-label="Sections">
+      <a href="index.html#features">Features</a>
       <a href="index.html#players">Players</a>
       <a class="keep" href="index.html#pricing">Pricing</a>
       <a href="index.html#faq">Questions</a>
@@ -81,12 +82,85 @@
         </div>
         <div class="say" id="outro">
           <h2>Even when it's locked.</h2>
-          <p>The song, its cover and the controls stay on your lock screen. Open the cover for timed lyrics and a sleep timer.</p>
+          <p>The song, its cover and the controls stay on your lock screen. Open the cover for timed lyrics, and set a sleep timer before you drift off.</p>
         </div>
       </div>
     </section>
 
     <div class="rest">
+      <!-- A live wallpaper: assets/glass.js draws the glass, the buttons change it. -->
+      <section class="looks" id="features" data-look="blob">
+        <canvas id="glass" aria-hidden="true"></canvas>
+        <div class="art" data-n="0" aria-hidden="true"></div>
+        <div class="looks-text">
+          <h2>Swap the cover for glass.</h2>
+          <p data-about aria-live="polite">Blob is a drop of liquid glass. It swells with the bass and bends the colours behind it.</p>
+          <div class="pick" role="group" aria-label="Look">
+            <button type="button" data-look="cover" aria-pressed="false">Cover</button>
+            <button type="button" data-look="blob" aria-pressed="true">Blob</button>
+            <button type="button" data-look="bars" aria-pressed="false">Glass bars</button>
+          </div>
+          <div class="pick" role="group" aria-label="Background">
+            <button type="button" data-ground="album" aria-pressed="false">Album colour</button>
+            <button type="button" data-ground="silk" aria-pressed="true">Silk</button>
+            <button type="button" data-ground="liquid" aria-pressed="false">Liquid</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="more">
+        <h2>Made for whatever you play.</h2>
+        <div class="shots">
+          <article>
+            <div class="shot" aria-hidden="true">
+              <canvas width="480" height="300" data-song="0"></canvas>
+              <div class="duet">
+                <p>Are you still awake?</p>
+                <p class="other">Only for the rain</p>
+                <p class="under other">only for the rain</p>
+                <p>Then stay a little longer</p>
+              </div>
+            </div>
+            <h3>Duets take sides</h3>
+            <p>The second singer's lines sit on the opposite side, and backing vocals run underneath, when the lyrics mark them.</p>
+          </article>
+          <article>
+            <div class="shot" aria-hidden="true">
+              <canvas width="480" height="300" data-song="1"></canvas>
+              <div class="arabic" lang="ar" dir="rtl">
+                <p>اترك النافذة مفتوحة</p>
+                <p>المطر يغني لنا</p>
+              </div>
+            </div>
+            <h3>Right to left</h3>
+            <p>Arabic, Hebrew, Persian and Urdu lyrics are set and followed in their own direction.</p>
+          </article>
+          <article>
+            <div class="shot" aria-hidden="true">
+              <canvas width="480" height="300" data-song="talk"></canvas>
+              <div class="talk">
+                <div class="episode"><b>Night Bus</b><div><span>The wrong station</span><small>Sample episode</small></div></div>
+                <p>So we got off one stop too early, and that's where the story starts.</p>
+              </div>
+            </div>
+            <h3>Podcasts get captions</h3>
+            <p>Ripple shows the episode and writes captions as people talk, all on your Mac. It follows Apple Podcasts, Apple Books, Spotify, and Audible in a browser.</p>
+          </article>
+          <article>
+            <div class="shot" aria-hidden="true">
+              <canvas width="480" height="300" data-song="2"></canvas>
+              <div class="moment">
+                <div class="art" data-offset="2"></div>
+                <p data-line="2"></p>
+                <div class="caption"><div class="art" data-offset="2"></div><span data-title-of="2"></span><b>ripple</b></div>
+              </div>
+            </div>
+            <h3>Keep a moment <kbd>⌃⌥S</kbd></h3>
+            <p>One press saves your desktop as a picture, with the song and the line being sung. Your icons and windows stay out of it.</p>
+          </article>
+        </div>
+      </section>
+
       <section id="players">
         <h2>Press play where you always do.</h2>
         <ul class="names">
@@ -102,6 +176,16 @@
       <section class="split">
         <h2>It listens. It never records.</h2>
         <p>Ripple analyses the sound on your Mac to move the wallpaper. It never records or uploads your audio, and it never uses your microphone. <a href="privacy.html">Privacy details</a>.</p>
+      </section>
+
+      <section class="calm">
+        <h2>It knows when to stop.</h2>
+        <ul class="names">
+          <li>On battery<small>Have it pause always, below 50% or below 20%.</small></li>
+          <li>In calls<small>It can pause while your microphone or camera is in use.</small></li>
+          <li>Behind your windows<small>When they cover a whole screen, the wallpaper there rests to save power.</small></li>
+          <li>On the screens you choose<small>Pick them separately for the desktop and the lock screen.</small></li>
+        </ul>
       </section>
 
       <section id="pricing">
@@ -137,10 +221,6 @@
         <p>Ripple follows it line by line, when timed lyrics are available. Arabic, Hebrew, Persian and Urdu lyrics run right to left.</p>
       </details>
       <details>
-        <summary>Can it show something other than the cover?</summary>
-        <p>Yes. Blob is a liquid glass shape that swells with the bass, and Glass bars are nine bars that move from deep bass to bright highs. Both follow the sound of your music.</p>
-      </details>
-      <details>
         <summary>Does Ripple record my audio?</summary>
         <p>No. Ripple analyses the sound of the app you're listening to (or, if you choose, all Mac audio) on your Mac, in real time, to move the wallpaper. It never records, saves or uploads audio, and it doesn't use your microphone. macOS will ask you to allow audio capture the first time. <a href="privacy.html">Privacy details</a>.</p>
       </details>
@@ -173,6 +253,7 @@
     <p>Screens are simulated, and the songs and covers are made up. MacBook photo by <a href="https://unsplash.com/@nuarharuha">NHN</a> on Unsplash.</p>
     <small>© 2026 Ripple</small>
   </footer>
-  <script src="assets/home.js?v=1" defer></script>
+  <script src="assets/glass.js?v=1" defer></script>
+  <script src="assets/home.js?v=2" defer></script>
 </body>
 </html>

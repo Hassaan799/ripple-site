@@ -29,10 +29,11 @@
   var header = one('.site-header'), track = one('.track'), stage = one('.stage');
   var photo = one('.photo'), wall = one('#wall'), mini = one('.mini'), full = one('.full');
   var desktop = one('.desktop'), lock = one('.lock'), menubar = one('.menubar'), sample = one('.sample');
-  var intro = one('#intro'), outro = one('#outro');
+  var looks = one('.looks'), intro = one('#intro'), outro = one('#outro');
   var list = one('.lines > div'), lines = all('.lines p');
   var buttons = all('.songs button'), covers = buttons.map(function (b) { return one('.art', b); });
-  var arts = all('.mini .art, .full .art');
+  var arts = all('.mini .art, .full .art, .looks > .art'), panels = all('.shot canvas');
+  var sung = all('.duet p, .arabic p, .talk p, .moment > p');
 
   lines.forEach(function (line) { line.innerHTML = spans(line.textContent); });
 
@@ -50,6 +51,11 @@
   function flat(song) { return song.colours.map(rgb).reduce(function (a, b) { return a.concat(b); }, []); }
   var goal = flat(SONGS[0]), colours = goal.slice();
 
+  var TALK = flat({ colours: ['#8a2342', '#e8953c', '#3d1240', '#dc4a2c', '#1f0a26'] });
+  function beside(offset) { return (current + Number(offset)) % SONGS.length; }
+  function sing(line, count) { Array.from(line.children).forEach(function (w, i) { w.className = i < count ? 'sung' : ''; }); }
+  all('.duet p, .arabic p, .talk p').forEach(function (p) { p.innerHTML = spans(p.textContent); });
+
   function showSong() {
     var n = (chosen + shift) % SONGS.length;
     if (n === current) { return; }
@@ -66,6 +72,13 @@
       return i === 1 ? '<p class="on">' + spans(text) + '</p>' : '<p>' + text + '</p>';
     }).join('');
     buttons.forEach(function (b, i) { b.setAttribute('aria-pressed', String(i === n)); });
+    // The small wallpapers further down each show another song.
+    all('.shot .art').forEach(function (art) { art.dataset.n = beside(art.dataset.offset); art.innerHTML = covers[art.dataset.n].innerHTML; });
+    all('[data-title-of]').forEach(function (e) { e.textContent = SONGS[beside(e.dataset.titleOf)].title; });
+    all('[data-line]').forEach(function (e) { e.innerHTML = spans(SONGS[beside(e.dataset.line)].lyrics[2]); });
+    panels.forEach(function (c) { c.colours = c.dataset.song === 'talk' ? TALK : flat(SONGS[beside(c.dataset.song)]); });
+    document.dispatchEvent(new CustomEvent('ripple:song', { detail: goal }));
+    if (still) { sung.forEach(function (p) { sing(p, 99); }); }
     if (still) { all('.on i', sample).forEach(function (w) { w.className = 'sung'; }); paint(20, 1); }
   }
   buttons.forEach(function (b, i) { b.addEventListener('click', function () { chosen = i; showSong(); }); });
@@ -114,6 +127,16 @@
   }
   function paint(t, speed) {
     for (var i = 0; i < 15; i++) { colours[i] += (goal[i] - colours[i]) * speed; }
+    // Paint each small wallpaper that is on screen with its own colours, and copy it over.
+    if (gl) {
+      panels.forEach(function (c, i) {
+        if (!c.visible) { return; }
+        gl.uniform1f(uTime, t + i * 17);
+        gl.uniform3fv(uColours, c.colours);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+        c.getContext('2d').drawImage(wall, 0, 0);
+      });
+    }
     if (!gl) { wall.style.background = 'linear-gradient(120deg,' + SONGS[current].colours.join() + ')'; return; }
     gl.uniform1f(uTime, t);
     gl.uniform3fv(uColours, colours);
@@ -171,14 +194,18 @@
   }
   function middle(line) { return line.offsetTop + line.offsetHeight / 2; }
 
-  // Timeline, in screen heights scrolled: 0.1 to 1.3 zoom in, 1.3 to 4.7 lyrics,
-  // 4.75 to 5.65 lock screen, 5.65 to 6.75 zoom out.
+  // Timeline, in screen heights scrolled: 0.1 to 1.3 zoom in, 1.3 to 4.05 lyrics,
+  // 4.1 to 5 lock screen, 5 to 6.1 zoom out.
+  var at = null;
   function draw() {
-    var box = track.getBoundingClientRect(), at = -box.top / height;
-    header.classList.toggle('low', box.bottom < 70);
-    if (box.bottom < 0) { return; }
-    var leaving = at > 3.5;
-    var zoom = leaving ? 1 - part((at - 5.65) / 1.1) : part((at - 0.1) / 1.2);
+    var box = track.getBoundingClientRect(), target = -box.top / height;
+    // Follow the scroll with a little weight, so a mouse wheel glides too.
+    at = still || at === null || Math.abs(target - at) > 1.5 ? target : at + (target - at) * 0.24;
+    if (Math.abs(target - at) > 0.0004) { queue(); } else { at = target; }
+    header.classList.toggle('low', looks.getBoundingClientRect().bottom < 70);
+    if (box.bottom < 0) { at = target; return; }
+    var leaving = at > 3.2;
+    var zoom = leaving ? 1 - part((at - 5) / 1.1) : part((at - 0.1) / 1.2);
     if (still) { zoom = zoom > 0.5 ? 1 : 0; }
     var z = ease(zoom);
     var corners = inRoom.map(function (p, i) {
@@ -190,14 +217,14 @@
 
     menubar.style.opacity = 1 - part(zoom / 0.35);
     desktop.style.opacity = leaving ? 0 : 1 - part((zoom - 0.62) / 0.24);
-    lock.style.opacity = leaving ? part((at - 4.95) / 0.3) : 0;
+    lock.style.opacity = leaving ? part((at - 4.3) / 0.3) : 0;
     var narrow = Math.min(1, width / fit / 590);   // shrink the lock screen to a phone's width
     lock.style.transform = 'scale(' + (1 - (1 - narrow) * z) + ')';
-    full.style.opacity = leaving ? 1 - part((at - 4.75) / 0.3) : part((zoom - 0.86) / 0.14);
+    full.style.opacity = leaving ? 1 - part((at - 4.1) / 0.3) : part((zoom - 0.86) / 0.14);
     show(intro, leaving ? 0 : 1 - part(zoom / 0.3));
     show(outro, leaving ? 1 - part(zoom / 0.3) : 0);
 
-    var line = clamp((at - 1.3) / 0.68, 0, 4.999), n = Math.floor(line), done = line - n;
+    var line = clamp((at - 1.3) / 0.55, 0, 4.999), n = Math.floor(line), done = line - n;
     lines.forEach(function (p, i) {
       var away = Math.abs(i - n), words = p.children;
       p.style.filter = away ? 'blur(' + Math.min(5, 1.5 + away * 1.4) + 'px)' : '';
@@ -210,7 +237,7 @@
     list.style.transform = 'translateY(' + -(from + (to - from) * ease(part((done - 0.8) / 0.2))) + 'px)';
 
     // "New song, new colours." changes the song.
-    var next = at > 1.98 ? 1 : 0;
+    var next = at > 1.85 ? 1 : 0;
     if (next !== shift) { shift = next; showSong(); }
   }
 
@@ -226,26 +253,34 @@
 
   showSong();
   measure();
+  panels.forEach(function (c) { c.visible = true; });
   paint(20, 1);
   if (document.fonts && document.fonts.ready) { document.fonts.ready.then(measure); }
 
-  // The wallpaper runs at about 30 frames a second, and only while it can be seen.
-  var running = false, last = 0, startedAt = performance.now();
+  // The wallpapers run at about 30 frames a second, and only while one of them can be seen.
+  var running = false, last = 0, startedAt = performance.now(), seen = new Set();
   function frame(t) {
     if (!running) { return; }
     if (t - last > 32) {
       last = t;
       paint(20 + (t - startedAt) / 1000, 0.06);
-      var words = all('.on i', sample), sung = Math.floor(t / 420) % (words.length + 4);
-      words.forEach(function (w, i) { w.className = i <= sung ? 'sung' : ''; });
+      var words = all('.on i', sample);
+      sing(words[0].parentNode, 1 + Math.floor(t / 420) % (words.length + 4));
+      all('.shot > div').forEach(function (box) {
+        var lines = all(':scope > p', box), total = 0, count;
+        lines.forEach(function (p) { total += p.children.length; });
+        count = Math.floor(t / 380) % (total + 6);
+        lines.forEach(function (p) { sing(p, count); count -= p.children.length; });
+      });
     }
     requestAnimationFrame(frame);
   }
   if (!still) {
-    new IntersectionObserver(function (entries) {
-      var visible = entries[entries.length - 1].isIntersecting;
-      if (visible && !running) { running = true; requestAnimationFrame(frame); }
-      running = visible;
-    }).observe(track);
+    var watcher = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { e.target.visible = e.isIntersecting; seen[e.isIntersecting ? 'add' : 'delete'](e.target); });
+      if (seen.size && !running) { running = true; requestAnimationFrame(frame); }
+      running = seen.size > 0;
+    });
+    [track].concat(panels).forEach(function (e) { watcher.observe(e); });
   }
 })();
