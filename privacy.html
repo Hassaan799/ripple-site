@@ -35,43 +35,74 @@
 
         <p class="label">Privacy</p>
         <h1>Privacy policy</h1>
-        <p class="updated">Last updated 9 December 2026</p>
+        <p class="updated">Last updated 23 December 2026</p>
         <p>Ripple is built to keep your music on your Mac. This page explains exactly what the Ripple app and this website do with data, and what goes to the few services Ripple relies on.</p>
 
         <h2>Who is responsible</h2>
         <p>Hassaan Asif, Julius-Raab-Straße 10, 4040 Linz, Austria. Email: <a href="mailto:hassaan.asif2005@gmail.com">hassaan.asif2005@gmail.com</a>. Full details are in the <a href="impressum.html">Impressum</a>.</p>
 
         <h2>Audio stays on your Mac</h2>
-        <p>To animate the Blob and Glass bars modes, Ripple analyses the sound of the audio source you choose in real time, on your Mac: Spotify, Apple Music, or — if you pick "All Mac audio" in Settings — everything your Mac is playing, which can include video and call audio. Audio is never recorded, saved or uploaded, and Ripple does not use your microphone. macOS asks for your permission (Screen &amp; System Audio Recording) before this works; Ripple uses it only for the audio source you chose and does not read or save screen images.</p>
+        <p>To animate the Blob and Glass bars modes and to make live captions (below), Ripple analyses sound in real time, on your Mac. It listens to the music, podcast or book app it is following or, if you pick "All Mac audio" in Settings, to everything your Mac is playing, which can include video and call audio. When Ripple follows a browser, it hears everything that browser plays, including other tabs. Audio is never recorded, saved or uploaded, and Ripple does not use your microphone. macOS asks for your permission (Screen &amp; System Audio Recording) before this works.</p>
 
         <h2>What's playing</h2>
-        <p>With your permission (macOS Automation), Ripple reads the current song's title, artist, album, artwork and playback position from the Spotify or Music app on your Mac, and sends playback commands when you use its controls. This stays on your Mac, with two exceptions: lyrics (below), and for Spotify, the cover image is downloaded from Spotify's servers, which see your IP address. Apple Music artwork is read from the Music app on your Mac.</p>
+        <p>Ripple reads the current title, artist, album, artwork and playback position, and sends playback commands when you use its controls. For Spotify and Apple Music it asks the app itself, with your permission (macOS Automation). For Deezer, TIDAL, YouTube Music, Apple Podcasts, Apple Books and browsers (Safari, Chrome, Edge and Brave) it reads what macOS shows as Now Playing. Some of these details go to the services described below, to find lyrics and artwork.</p>
+
+        <h2>Browser tabs</h2>
+        <p>When you play something in a browser, Ripple asks the browser, with your permission (macOS Automation), for the address and title of tabs open on YouTube. It uses them to find the video that is playing. If the item doesn't look like a song, it also asks for tabs open on Audible, Spotify or Apple Podcasts, to see whether it is a podcast or audiobook. It doesn't ask for other tabs, page contents or your browsing history, and it never opens, closes or changes a tab. The list of tabs stays on your Mac. From it, only the YouTube video's ID is sent, to YouTube, to get the picture (below).</p>
+
+        <h2>Artwork and song checks</h2>
+        <ul>
+          <li>Spotify: cover images are downloaded from Spotify's servers.</li>
+          <li>Apple Music: covers are read from the Music app on your Mac.</li>
+          <li>YouTube (Google): for a video playing in a browser, Ripple downloads its picture from YouTube's image server (i.ytimg.com), using the video's ID.</li>
+          <li>Apple: Ripple sends the artist and title to Apple's public iTunes Search API to show the explicit badge, and to find a sharper cover for songs from browsers, YouTube Music, Deezer and TIDAL. That cover is then downloaded from Apple. If a browser plays a short video that might be a song, Ripple sends its title and channel name to Apple to check, so the title of a video that isn't music can reach Apple too.</li>
+        </ul>
+        <p>These services also see your IP address. Ripple sends them no name or account details with these requests.</p>
 
         <h2>Lyrics</h2>
-        <p>To show timed lyrics, Ripple sends the song's title, artist, album and length to <a href="https://lrclib.net">LRCLIB</a>, a free public lyrics service, and receives the lyrics back. Like any web service, LRCLIB also sees your IP address. No account or personal identifier is sent.</p>
+        <p>To show timed lyrics, Ripple looks up the song you're playing in up to three free sources:</p>
+        <ul>
+          <li><a href="https://lrclib.net">LRCLIB</a>, a public lyrics service, gets the song's title, artist, album and length.</li>
+          <li><a href="https://music.163.com">NetEase Cloud Music</a>, a music service in China, gets the song's title and main artist to search for it, then the NetEase number of up to three matching songs to fetch their word-by-word lyrics.</li>
+          <li>The <a href="https://github.com/amll-dev/amll-ttml-db">AMLL lyrics database</a> is a community collection stored on GitHub. Ripple downloads the file named after the song's Spotify track ID, or after a NetEase song number found in that search.</li>
+        </ul>
+        <p>Each source also sees your IP address. Ripple sends no name, email or account. NetEase's server sets a cookie, an identifier that lasts up to ten years. Ripple keeps it and sends it back with later lyrics requests to NetEase, so NetEase can tell that they come from the same Mac.</p>
+        <p>A browser video with a title like "Artist - Song" is treated as a song, so its title is looked up even if it turns out to be something else. Lyrics that are found are saved on your Mac, for at most 500 songs, and reused for up to 180 days so replays don't need another request.</p>
+
+        <h2>Podcasts, audiobooks and live captions</h2>
+        <p>While Ripple is set to follow podcasts and audiobooks, which it is at first, it doesn't send the titles of what you play in Apple Podcasts, Apple Books or the Spotify app to the lyrics sources or to Apple's search. In a browser, a short episode may be checked with Apple like any other video (above). Live captions are made on your Mac by macOS speech recognition. The sound and the words are not saved or sent anywhere. The first time, macOS may download the speech model for your language from Apple.</p>
 
         <h2>Spotify account (optional)</h2>
-        <p>If you choose to connect your Spotify account, it's used only for the heart button (adding or removing a song from your Liked Songs). Sign-in happens on Spotify's own page; Ripple stores the resulting access tokens in your Mac's Keychain and talks directly to Spotify. Spotify's own privacy policy applies to your Spotify account.</p>
+        <p>If you choose to connect your Spotify account, Ripple uses it for the heart button (checking, adding or removing a song in your Liked Songs) and for the "Playing next" list on the lock screen. When you open that list, Ripple asks Spotify what plays next and downloads the covers from Spotify. Ripple doesn't save the list. You can also set up your own Spotify app for this; its Client ID is saved in Ripple's settings on your Mac.</p>
+        <p>Sign-in happens on Spotify's own page. Ripple stores the resulting access tokens in a private file on your Mac that other user accounts on it can't open, and talks directly to Spotify. Spotify's own privacy policy applies to your Spotify account.</p>
 
         <h2>Licenses and purchases</h2>
         <p>Purchases are handled by Stripe, which sells Ripple as our reseller (merchant of record) and processes your payment, billing and tax details under <a href="https://stripe.com/privacy">its own privacy policy</a>. We receive your name, email address, country and order details from Stripe so we can provide support and refunds. We never see your full card details.</p>
-        <p>To check that a subscription is active, the Ripple app sends your license key and this Mac's name (for example "Hassaan's MacBook Pro", so you can tell your Macs apart) to Ripple's license server when you activate it; later checks send the key and an activation ID — about once a day, and when you deactivate this Mac. The server is hosted by Vercel and keeps no records of its own: it saves your key, activation IDs and Mac names with your subscription at Stripe, and Vercel keeps short technical request logs. Ripple stores the key and check times in your Mac's Keychain. After checkout, the thank-you page fetches your key from the same server.</p>
-        <p>The 7-day free trial is tracked only on your Mac, in the Keychain. Starting it sends nothing anywhere.</p>
+        <p>To check that a subscription is active, the Ripple app sends your license key and this Mac's name (for example "Hassaan's MacBook Pro", so you can tell your Macs apart) to Ripple's license server when you activate it; later checks send the key and an activation ID — about once a day, and when you deactivate this Mac. The server is hosted by Vercel and keeps no records of its own: it saves your key, activation IDs and Mac names with your subscription at Stripe, and Vercel keeps short technical request logs. Ripple stores the key and check times in a private file on your Mac. After checkout, the thank-you page fetches your key from the same server.</p>
+        <p>The 7-day free trial is tracked only on your Mac, in a private file. Starting it sends nothing anywhere.</p>
 
         <h2>Diagnostic reports</h2>
         <p>Ripple can create a problem report when you ask it to. You see it and save it yourself; it is never sent automatically and contains no song, lyrics, audio, screenshots, account details, tokens or file paths.</p>
+
+        <h2>Your screen and open windows</h2>
+        <p>If you use "Share a moment", Ripple saves a picture in the Ripple folder inside your Pictures folder. With your permission (macOS Screen Recording), it copies your desktop background with Ripple on it, without your icons, widgets or open windows. Without it, the picture is a card with the song's details. Ripple never uploads these pictures.</p>
+        <p>Ripple also checks the size and position of open windows, so it can rest when they cover your desktop. If you turn on pausing during calls, it checks whether a microphone or camera is in use. It doesn't see or hear what they pick up. All of this stays on your Mac.</p>
+
+        <h2>Updates</h2>
+        <p>Copies of Ripple from this website look for a new version here about once a day. GitHub, which hosts this website, sees your IP address and your Ripple version.</p>
 
         <h2>This website</h2>
         <p>This website uses no cookies, analytics, tracking or advertising, and loads nothing from other companies. It is hosted on GitHub Pages; GitHub processes technical data such as your IP address to deliver the pages, as described in <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</p>
 
         <h2>Recipients and transfers</h2>
-        <p>Data leaves your Mac only to these services: Stripe (purchases and license records), Vercel (hosting Ripple's license server), GitHub (hosting this website), Google (our email provider, for support emails you send us), LRCLIB (lyrics) and Spotify (artwork, and your Liked Songs if you connect your account). Stripe, Vercel, GitHub, Google and Spotify may process data in the United States; where they do, they rely on the EU–US Data Privacy Framework or the European Commission's standard contractual clauses.</p>
+        <p>Data leaves your Mac only to these services: Stripe (purchases and license records), Vercel (hosting Ripple's license server), GitHub (hosting this website, app updates and the AMLL lyrics files), Google (our email provider, for support emails you send us, and YouTube pictures), LRCLIB and NetEase Cloud Music (lyrics), Apple (song checks, covers and the captions speech model) and Spotify (artwork, and your Liked Songs and what plays next if you connect your account). Stripe, Vercel, GitHub, Google, Apple and Spotify may process data in the United States; where they do, they rely on the EU–US Data Privacy Framework or the European Commission's standard contractual clauses.</p>
+        <p>NetEase Cloud Music is in China. The European Commission has no decision saying that China protects personal data as well as the EU does. NetEase receives the title and artist of the song, your IP address and the cookie described under Lyrics.</p>
 
         <h2>Legal basis and retention</h2>
         <ul>
           <li>Purchases, license activation and checks: performing our contract with you (Art. 6(1)(b) GDPR). Stripe keeps license and activation records with your subscription while it exists.</li>
           <li>Invoices: legal obligation (Art. 6(1)(c)), kept for as long as Austrian tax law requires (generally 7 years).</li>
-          <li>Lyrics and Spotify artwork lookups: our legitimate interest in providing the features you use (Art. 6(1)(f)); nothing is stored by us.</li>
+          <li>Lyrics, artwork, song checks and update checks: our legitimate interest in providing the features you use (Art. 6(1)(f)); nothing is stored by us.</li>
           <li>Support emails: our legitimate interest in answering you (Art. 6(1)(f)); kept while needed to help you, then deleted.</li>
           <li>Website server logs: GitHub's legitimate interest in delivering and securing the site (Art. 6(1)(f)).</li>
         </ul>
