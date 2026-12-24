@@ -5,6 +5,7 @@ https://hassaan799.github.io/ripple-site/. Plain HTML and CSS, no build step.
 
 - `assets/style.css`: every page. `assets/home.css`: the home page on top of it.
 - `assets/glass.js`: the live wallpaper under "Swap the cover for glass" (Blob, Glass bars, the three backgrounds).
+- `assets/lyrics.js`: the eight lyric looks under "Choose how the words arrive", drawn over the sample song the visitor picked. Its fonts (Nunito, Tilt Neon, Barlow Condensed) are in `assets/fonts/`, all under the Open Font License.
   Show only features that are in the released app, and check the wording against it.
 - `assets/home.js`: the home page scene. Scrolling moves into the photographed MacBook's
   screen, through five lines of lyrics, to the lock screen and back out. The timeline is
@@ -60,6 +61,6 @@ screenshot of the top of the home page.
 
 ## Changing styles or the script
 
-Pages load `assets/style.css?v=N`; the home page also loads `assets/home.css?v=N`, `assets/glass.js?v=N` and `assets/home.js?v=N`. After editing one of them,
+Pages load `assets/style.css?v=N`; the home page also loads `assets/home.css?v=N`, `assets/glass.js?v=N`, `assets/lyrics.js?v=N` and `assets/home.js?v=N`. After editing one of them,
 bump the number in every page (e.g. `sed -i '' 's/style.css?v=1/style.css?v=2/' *.html`)
 so returning visitors don't keep a cached old copy.

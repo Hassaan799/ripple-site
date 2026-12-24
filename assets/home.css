@@ -108,6 +108,58 @@ html:not(.js) .track { height: 100vh; }
 .pick button[aria-pressed="true"] { background: #fff; color: #14100d; }
 html:not(.js) :is(.pick, .looks > canvas, .looks > .art) { display: none; }
 
+/* The lyric looks (lyrics.js). A scene is 1512 or 760 units wide, scaled to the screen. */
+@font-face { font-family: Nunito; src: url(fonts/nunito.woff2) format("woff2"); font-weight: 200 1000; font-display: swap; }
+@font-face { font-family: "Tilt Neon"; src: url(fonts/tilt-neon.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url(fonts/barlow-condensed.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+.rest .words { padding-top: clamp(88px, 12vw, 176px); padding-bottom: 0; }
+.words h2 { max-width: 12em; }
+.screen { position: relative; aspect-ratio: 16 / 9; max-height: 74vh; width: 100%; margin-top: clamp(32px, 4vw, 64px); overflow: hidden; border-radius: 26px; background: #0b0808; color: #fff; }
+.screen > canvas { position: absolute; inset: 0; width: 100%; height: 100%; filter: brightness(.72); }
+.scene { position: absolute; left: 0; top: 0; overflow: hidden; transform-origin: 0 0; contain: strict; }
+.scene .fill { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene .line { position: absolute; text-align: center; white-space: nowrap; visibility: hidden; }
+.scene .line span { position: relative; display: inline-block; }
+.scene .line s { display: inline-block; width: .23em; }
+.scene .swept { color: transparent; background: linear-gradient(90deg, #fff var(--p, -20%), rgba(255, 255, 255, .42) calc(var(--p, -20%) + 20%)); -webkit-background-clip: text; background-clip: text; }
+.scene .line .swept { padding-bottom: .16em; margin-bottom: -.16em; }
+.scene .cut { display: block; padding: 0 .05em .2em; margin: 0 -.05em -.2em; font-weight: inherit; color: transparent; background-image: var(--lifted); -webkit-background-clip: text; background-clip: text; }
+.scene .cut.faint { opacity: .36; }
+.scene .cut + .cut { position: absolute; inset: 0 0 auto; }
+.scene .bricks { background-size: 216px 108px; }
+.scene .pool { isolation: isolate; visibility: hidden; }
+.tube { color: color-mix(in srgb, var(--n) 22%, rgba(138, 127, 140, .33)); text-shadow: 0 .012em 0 rgba(0, 0, 0, .6), 0 -.008em 0 rgba(255, 255, 255, .15); }
+.tube.on { color: color-mix(in srgb, var(--n) 26%, #fffdf8); text-shadow: 0 0 .025em var(--n), 0 0 .09em color-mix(in srgb, var(--n) calc(var(--g) * 95%), transparent), 0 0 .3em color-mix(in srgb, var(--n) calc(var(--g) * 85%), transparent), .05em .09em .1em rgba(0, 0, 0, .53); }
+.board { position: absolute; border-radius: 28px; background: linear-gradient(color-mix(in oklab, var(--deep) 88%, var(--mid)), var(--deep)); box-shadow: 0 30px 70px rgba(0, 0, 0, .46), inset 0 1.5px 0 rgba(255, 255, 255, .18), inset 0 0 0 1px rgba(255, 255, 255, .08); }
+.cell { position: absolute; font-family: "Barlow Condensed", sans-serif; font-weight: 600; text-align: center; color: rgba(255, 255, 255, .66); }
+.cell.lit { color: var(--acc); }
+.cell div { position: absolute; left: 0; right: 0; height: calc(50% - 1px); overflow: hidden; background: color-mix(in oklab, var(--deep) 66%, var(--mid)); }
+.cell b { position: absolute; left: 0; right: 0; height: calc(200% + 2px); font-weight: 600; }
+.cell .top { top: 0; border-radius: 8px 8px 0 0; transform-origin: 50% 100%; }
+.cell .top b { top: 0; }
+.cell .bottom { bottom: 0; border-radius: 0 0 8px 8px; background: color-mix(in oklab, var(--deep) 74%, var(--mid)); transform-origin: 50% 0; }
+.cell .bottom b { bottom: 0; }
+.sleeve { position: absolute; border-radius: 3.2%; background: var(--cover) center / cover; box-shadow: 0 30px 80px rgba(0, 0, 0, .42); }
+.chat { position: absolute; top: 0; bottom: 0; line-height: 1.24; letter-spacing: -.01em; -webkit-mask-image: linear-gradient(transparent, #000 14%); mask-image: linear-gradient(transparent, #000 14%); }
+.bubble { position: absolute; top: 0; width: max-content; }
+.sent { right: 0; transform-origin: 100% 100%; }
+.got { left: 0; transform-origin: 0 100%; }
+.bubble svg { position: absolute; left: 0; top: 0; overflow: visible; fill: #262629; }
+.sent svg { fill: #0a84ff; }
+.bubble > div { position: relative; }
+.bubble em { font-style: normal; white-space: nowrap; }
+.bubble q { display: inline-block; quotes: none; }
+.receipt { position: absolute; top: 0; right: .3em; font-size: .66em; line-height: 1.3; }
+.dots { display: flex; align-items: center; gap: .26em; height: 1.24em; }
+.dots i { width: .5em; height: .5em; border-radius: 50%; background: #fff; }
+.words-pick { display: grid; grid-template-columns: 7fr 5fr; gap: var(--gutter); align-items: start; margin-top: 26px; padding-bottom: clamp(88px, 12vw, 176px); }
+.words-names { display: flex; flex-wrap: wrap; gap: 0 clamp(18px, 2vw, 30px); }
+.words-names button { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; font-size: clamp(21px, 2.1vw, 32px); line-height: 1.2; letter-spacing: -.03em; opacity: .58; cursor: pointer; transition: opacity .2s; }
+.words-names button:hover, .words-names button[aria-pressed="true"] { opacity: 1; }
+.words-names button[aria-pressed="true"] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .22em; }
+.words-pick p { min-height: 3em; font-size: 20px; line-height: 1.5; text-wrap: pretty; }
+html:not(.js) .words { display: none; }
+
 /* Four small wallpapers, each on its own song */
 .rest .more { padding-top: clamp(88px, 12vw, 176px); }
 .more h2, .calm h2 { max-width: 11em; }
@@ -176,6 +228,9 @@ html:not(.js) :is(.pick, .looks > canvas, .looks > .art) { display: none; }
   .looks-text h2 { font-size: clamp(40px, 5.4vw, 92px); }
 .looks-text p { margin: 14px 0 16px; font-size: 17px; }
   .pick button { padding: 0 15px; font-size: 15px; }
+  .screen { aspect-ratio: 4 / 5; max-height: none; border-radius: 20px; }
+  .words-pick { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 18px; }
+  .words-pick p { grid-row: 1; font-size: 17px; }
   .shots { grid-template-columns: minmax(0, 1fr); }
   .shots article:nth-child(n) { grid-column: auto; }
   .shot { height: 400px; }
