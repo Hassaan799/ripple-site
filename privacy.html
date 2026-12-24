@@ -50,6 +50,9 @@
         <h2>Lyrics</h2>
         <p>To show timed lyrics, Ripple sends the song's title, artist, album and length to <a href="https://lrclib.net">LRCLIB</a>, a free public lyrics service, and receives the lyrics back. Like any web service, LRCLIB also sees your IP address. No account or personal identifier is sent.</p>
 
+        <h2>Podcasts</h2>
+        <p>While a podcast plays with Live captions on, its words are made on your Mac by macOS speech recognition. To show them before they're said, Ripple sends the show's name to Apple's public podcast search, reads the show's public feed and downloads the episode from the show's host. Apple and the host see your IP address, and the host may count a download. The episode file is deleted once your Mac has read it, and the text is kept only in memory. Turn off Live captions in the Music settings to stop this. Audiobooks are never looked up.</p>
+
         <h2>Spotify account (optional)</h2>
         <p>If you choose to connect your Spotify account, it's used only for the heart button (adding or removing a song from your Liked Songs). Sign-in happens on Spotify's own page; Ripple stores the resulting access tokens in your Mac's Keychain and talks directly to Spotify. Spotify's own privacy policy applies to your Spotify account.</p>
 
@@ -65,13 +68,13 @@
         <p>This website uses no cookies, analytics, tracking or advertising, and loads nothing from other companies. It is hosted on GitHub Pages; GitHub processes technical data such as your IP address to deliver the pages, as described in <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</p>
 
         <h2>Recipients and transfers</h2>
-        <p>Data leaves your Mac only to these services: Stripe (purchases and license records), Vercel (hosting Ripple's license server), GitHub (hosting this website), Google (our email provider, for support emails you send us), LRCLIB (lyrics) and Spotify (artwork, and your Liked Songs if you connect your account). Stripe, Vercel, GitHub, Google and Spotify may process data in the United States; where they do, they rely on the EU–US Data Privacy Framework or the European Commission's standard contractual clauses.</p>
+        <p>Data leaves your Mac only to these services: Stripe (purchases and license records), Vercel (hosting Ripple's license server), GitHub (hosting this website), Google (our email provider, for support emails you send us), LRCLIB (lyrics), Apple (finding a podcast's public feed), the podcast's own host (its feed and the episode) and Spotify (artwork, and your Liked Songs if you connect your account). Stripe, Vercel, GitHub, Google and Spotify may process data in the United States; where they do, they rely on the EU–US Data Privacy Framework or the European Commission's standard contractual clauses.</p>
 
         <h2>Legal basis and retention</h2>
         <ul>
           <li>Purchases, license activation and checks: performing our contract with you (Art. 6(1)(b) GDPR). Stripe keeps license and activation records with your subscription while it exists.</li>
           <li>Invoices: legal obligation (Art. 6(1)(c)), kept for as long as Austrian tax law requires (generally 7 years).</li>
-          <li>Lyrics and Spotify artwork lookups: our legitimate interest in providing the features you use (Art. 6(1)(f)); nothing is stored by us.</li>
+          <li>Lyrics, Spotify artwork and podcast lookups: our legitimate interest in providing the features you use (Art. 6(1)(f)); nothing is stored by us.</li>
           <li>Support emails: our legitimate interest in answering you (Art. 6(1)(f)); kept while needed to help you, then deleted.</li>
           <li>Website server logs: GitHub's legitimate interest in delivering and securing the site (Art. 6(1)(f)).</li>
         </ul>
