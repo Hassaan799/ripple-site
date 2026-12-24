@@ -17,13 +17,13 @@
   var SONGS = [
     { title: 'Slow Light', bg: '#ee6a2c', ink: '#210a04', glow: '#ff8f3c', tint: 0.42,
       colours: ['#f2601f', '#ee9333', '#a81d1c', '#27b9d8', '#4a0f1e'],
-      lyrics: ['Leave the window open', 'The city hums in orange', 'Slow light on the water', 'And every room is louder'] },
+      lyrics: ['Leave the window open', 'The city hums in orange', 'Slow light on the water', 'And every room is louder', 'Stay until the morning', 'Nothing else is moving'] },
     { title: 'Overpass', bg: '#1c08b4', ink: '#ffd6ea', glow: '#8a3cff', tint: 0.7,
       colours: ['#1a04c8', '#f01a90', '#ff5420', '#3508f0', '#07022e'],
-      lyrics: ['Red lights in a long line', 'We were under the overpass', 'Counting every engine', 'Nobody going home'] },
+      lyrics: ['Red lights in a long line', 'We were under the overpass', 'Counting every engine', 'Nobody going home', 'Say it like you mean it', 'Then we let it go'] },
     { title: 'Salt Room', bg: '#0c4d50', ink: '#f5e8c6', glow: '#4fc4b0', tint: 0.7,
       colours: ['#0d5a5e', '#79bfae', '#e9cf97', '#062a33', '#1f8583'],
-      lyrics: ['Hold your breath under', 'There is a room of salt', 'Morning comes in sideways', 'And we float in it'] }
+      lyrics: ['Hold your breath under', 'There is a room of salt', 'Morning comes in sideways', 'And we float in it', 'Tell me when it turns', 'Blue above and under'] }
   ];
 
   var header = one('.site-header'), track = one('.track'), stage = one('.stage');
@@ -32,7 +32,7 @@
   var looks = one('.looks'), intro = one('#intro'), outro = one('#outro');
   var list = one('.lines > div'), lines = all('.lines p');
   var buttons = all('.songs button'), covers = buttons.map(function (b) { return one('.art', b); });
-  var arts = all('.mini .art, .full .art, .looks > .art'), panels = all('.shot canvas');
+  var arts = all('.mini .art, .full .art, .looks > .art'), panels = all('.shot canvas, .screen > canvas');
   var sung = all('.duet p, .arabic p, .talk p, .moment > p');
 
   lines.forEach(function (line) { line.innerHTML = spans(line.textContent); });
@@ -68,7 +68,7 @@
     goal = flat(song);
     arts.forEach(function (art) { art.dataset.n = n; art.innerHTML = covers[n].innerHTML; });
     all('[data-title]').forEach(function (e) { e.textContent = song.title; });
-    sample.innerHTML = song.lyrics.map(function (text, i) {
+    sample.innerHTML = song.lyrics.slice(0, 4).map(function (text, i) {
       return i === 1 ? '<p class="on">' + spans(text) + '</p>' : '<p>' + text + '</p>';
     }).join('');
     buttons.forEach(function (b, i) { b.setAttribute('aria-pressed', String(i === n)); });
@@ -77,7 +77,7 @@
     all('[data-title-of]').forEach(function (e) { e.textContent = SONGS[beside(e.dataset.titleOf)].title; });
     all('[data-line]').forEach(function (e) { e.innerHTML = spans(SONGS[beside(e.dataset.line)].lyrics[2]); });
     panels.forEach(function (c) { c.colours = c.dataset.song === 'talk' ? TALK : flat(SONGS[beside(c.dataset.song)]); });
-    document.dispatchEvent(new CustomEvent('ripple:song', { detail: goal }));
+    document.dispatchEvent(new CustomEvent('ripple:song', { detail: { colours: goal, song: song, cover: one('img', covers[n]).src } }));
     if (still) { sung.forEach(function (p) { sing(p, 99); }); }
     if (still) { all('.on i', sample).forEach(function (w) { w.className = 'sung'; }); paint(20, 1); }
   }

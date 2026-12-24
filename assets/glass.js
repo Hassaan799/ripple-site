@@ -36,7 +36,7 @@
     if (still) { step(0, 1); }
   });
   document.addEventListener('ripple:song', function (e) {
-    goal = e.detail;
+    goal = e.detail.colours;
     if (!colours) { colours = goal.slice(); }
     if (still) { step(0, 1); }
   });
