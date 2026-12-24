@@ -1,83 +1,72 @@
 #!/usr/bin/env python3
-"""Build assets/img/ from the app repo's Branding folder.
+"""Build the photos, covers and icons in assets/img/.
 
-Resizes the Studio screenshots for the web, blurs the album cover in the Album shot
-(album art belongs to its artists and labels), and makes the favicon, touch icon and
-share image. Originals are never modified. Run from the site root:
-    python3 scripts/make_images.py [path/to/Ripple]
+The MacBook photo and the three sample covers come from Unsplash (free for commercial
+use). They are downloaded to a cache folder outside the site, never edited in place.
+Run from the site root, then look at the page:
+    python3 scripts/make_images.py [path/to/ripple app repo]
 """
+import io
 import shutil
 import sys
+import tempfile
+import urllib.request
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageCms, ImageDraw
 
 SITE = Path(__file__).resolve().parent.parent
-APP = Path(sys.argv[1]) if len(sys.argv) > 1 else SITE.parent / "Ripple"
-SHOTS = APP / "Branding" / "screenshots"
+APP = Path(sys.argv[1]) if len(sys.argv) > 1 else SITE.parent / "ripple"
 OUT = SITE / "assets" / "img"
-WIDTH = 1600
-BG = (7, 8, 11)
-# Album artwork tile in the 2000 px-wide source screenshot (left, top, right, bottom).
-ALBUM_COVER = (215, 225, 830, 840)
+CACHE = Path(tempfile.gettempdir()) / "ripple-site-photos"
+UNSPLASH = "https://images.unsplash.com/photo-"
+
+ROOM = "1726146469671-07210b70c157"  # NHN, unsplash.com/photos/rf3Hy_gxXx0
+COVERS = {
+    "cover-slow-light": "1580775702218-1f746c0c49b0",  # Craig Melville
+    "cover-overpass": "1748885104362-43b61e6abecc",    # Alexander X.
+    "cover-salt-room": "1763688506579-93d126d41ebf",   # Rod Long
+}
+# Crop of the 5200 x 7800 room photo. It leaves out a guitar with a band's artwork on it.
+CROP = (1326, 2100, 5200, 6240)
+# Corners of the MacBook's screen in the full photo: top left, top right, bottom right,
+# bottom left. assets/home.js holds the same corners relative to CROP.
+SCREEN = [(3261, 3960), (4952, 4124), (4803, 5341), (3118, 5076)]
 
 
-def web(image: Image.Image, name: str) -> None:
-    image = image.convert("RGB")
-    if image.width > WIDTH:
-        image = image.resize((WIDTH, round(image.height * WIDTH / image.width)), Image.LANCZOS)
-    image.save(OUT / name, "WEBP", quality=82, method=6)
+def photo(photo_id: str, query: str) -> Image.Image:
+    CACHE.mkdir(exist_ok=True)
+    path = CACHE / f"{photo_id}.jpg"
+    if not path.exists():
+        with urllib.request.urlopen(f"{UNSPLASH}{photo_id}?{query}") as reply:
+            path.write_bytes(reply.read())
+    image = Image.open(path)
+    profile = image.info.get("icc_profile")
+    if profile:
+        source = ImageCms.ImageCmsProfile(io.BytesIO(profile))
+        return ImageCms.profileToProfile(image, source, ImageCms.createProfile("sRGB"), outputMode="RGB")
+    return image.convert("RGB")
 
 
-def blurred_album() -> Image.Image:
-    shot = Image.open(SHOTS / "studio-album.webp").convert("RGB")
-    scale = shot.width / 2000
-    box = tuple(round(v * scale) for v in ALBUM_COVER)
-    tile = shot.crop(box)
-    # Heavy blur plus downsample/upsample so no artwork detail survives.
-    small = tile.resize((max(1, tile.width // 24), max(1, tile.height // 24)), Image.BILINEAR)
-    tile = small.resize(tile.size, Image.BICUBIC).filter(ImageFilter.GaussianBlur(40))
-    shot.paste(tile, box[:2])
-    return shot
-
-
-def font(size: int) -> ImageFont.ImageFont:
-    for candidate in ["/System/Library/Fonts/SFNS.ttf", "/System/Library/Fonts/Helvetica.ttc"]:
-        try:
-            return ImageFont.truetype(candidate, size)
-        except OSError:
-            continue
-    return ImageFont.load_default()
-
-
-def share_image(icon: Image.Image) -> Image.Image:
-    canvas = Image.new("RGB", (1200, 630), BG)
-    glow = Image.new("L", (1200, 630), 0)
-    ImageDraw.Draw(glow).ellipse((250, 120, 950, 760), fill=70)
-    canvas.paste(Image.new("RGB", (1200, 630), (90, 96, 104)), (0, 0), glow.filter(ImageFilter.GaussianBlur(120)))
-    shot = Image.open(SHOTS / "studio-blob.webp").convert("RGB")
-    shot = shot.resize((960, round(shot.height * 960 / shot.width)), Image.LANCZOS)
-    mask = Image.new("L", shot.size, 0)
-    ImageDraw.Draw(mask).rounded_rectangle((0, 0, *shot.size), radius=28, fill=255)
-    canvas.paste(shot, (120, 150), mask)
-    canvas.paste(icon.resize((64, 64), Image.LANCZOS), (60, 48), icon.resize((64, 64), Image.LANCZOS))
-    ImageDraw.Draw(canvas).text((140, 52), "ripple", font=font(46), fill=(242, 243, 245))
-    return canvas
+def room() -> Image.Image:
+    image = photo(ROOM, "w=5200&fm=jpg&q=90")
+    ImageDraw.Draw(image).polygon(SCREEN, fill=(4, 4, 4))
+    return image.crop(CROP)
 
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    web(Image.open(SHOTS / "studio-blob.webp"), "blob.webp")
-    web(Image.open(SHOTS / "studio-glass-bars.webp"), "glass-bars.webp")
-    web(blurred_album(), "album-blurred.webp")
+    scene = room()
+    for width in (1200, 2400):
+        size = (width, round(scene.height * width / scene.width))
+        scene.resize(size, Image.LANCZOS).save(OUT / f"room-{width}.webp", quality=80, method=6)
+    for name, photo_id in COVERS.items():
+        cover = photo(photo_id, "w=700&h=700&fit=crop&fm=jpg&q=90")
+        cover.save(OUT / f"{name}.webp", quality=82, method=6)
     shutil.copyfile(APP / "Branding" / "ripple-mark.svg", OUT / "mark.svg")
     icon = Image.open(APP / "Branding" / "Ripple-icon.png").convert("RGBA")
     icon.resize((64, 64), Image.LANCZOS).save(OUT / "favicon.png")
     icon.resize((180, 180), Image.LANCZOS).save(OUT / "apple-touch-icon.png")
-    share_image(icon).save(OUT / "og.png", optimize=True)
-    for path in sorted(OUT.iterdir()):
-        size = Image.open(path).size if path.suffix != ".svg" else "svg"
-        print(f"{path.name}: {size}, {path.stat().st_size // 1024} KB")
 
 
 if __name__ == "__main__":
