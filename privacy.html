@@ -78,8 +78,9 @@
         <p>To check that a subscription is active, the Ripple app sends your license key and this Mac's name (for example "Hassaan's MacBook Pro", so you can tell your Macs apart) to Ripple's license server when you activate it; later checks send the key and an activation ID — about once a day, and when you deactivate this Mac. The server is hosted by Vercel and keeps no records of its own: it saves your key, activation IDs and Mac names with your subscription at Stripe, and Vercel keeps short technical request logs. Ripple stores the key and check times in a private file on your Mac. After checkout, the thank-you page fetches your key from the same server.</p>
         <p>The 7-day free trial is tracked only on your Mac, in a private file. Starting it sends nothing anywhere.</p>
 
-        <h2>Diagnostic reports</h2>
-        <p>Ripple can create a problem report when you ask it to. You see it and save it yourself; it is never sent automatically and contains no song, lyrics, audio, screenshots, account details, tokens or file paths.</p>
+        <h2>Bug reports</h2>
+        <p>If you press Send in Ripple's "Report a bug" window, we receive what you wrote, your email address and a picture if you added them, and, unless you turn it off, the technical details the window shows you: your Ripple and macOS versions, this Mac's memory and number of screens, which look, music player and lock-screen background you use, whether audio is connected, whether you're on the trial or a subscription, and a short list of what Ripple did recently (for example "14:20 song changed"). The song that's playing is included only if you turn that on. Nothing is sent unless you press Send, and a report never contains lyrics, sound, your license key, this Mac's name, passwords or file paths.</p>
+        <p>Reports pass through Ripple's server at Vercel, which keeps no copy, and the email service <a href="https://resend.com/legal/privacy-policy">Resend</a>, which keeps emails for 30 days in the United States, and arrive in our Google mailbox. To stop floods of reports, the server briefly remembers the sending IP address.</p>
 
         <h2>Your screen and open windows</h2>
         <p>If you use "Share a moment", Ripple saves a picture in the Ripple folder inside your Pictures folder. With your permission (macOS Screen Recording), it copies your desktop background with Ripple on it, without your icons, widgets or open windows. Without it, the picture is a card with the song's details. Ripple never uploads these pictures.</p>
@@ -92,7 +93,7 @@
         <p>This website uses no cookies, analytics, tracking or advertising, and loads nothing from other companies. It is hosted on GitHub Pages; GitHub processes technical data such as your IP address to deliver the pages, as described in <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</p>
 
         <h2>Recipients and transfers</h2>
-        <p>Data leaves your Mac only to these services: Stripe (purchases and license records), Vercel (hosting Ripple's license server), GitHub (hosting this website, app updates and the AMLL lyrics files), Google (our email provider, for support emails you send us, and YouTube pictures), LRCLIB and NetEase Cloud Music (lyrics), Apple (song checks, covers and the captions speech model) and Spotify (artwork, and your Liked Songs and what plays next if you connect your account). Stripe, Vercel, GitHub, Google, Apple and Spotify may process data in the United States; where they do, they rely on the EU–US Data Privacy Framework or the European Commission's standard contractual clauses.</p>
+        <p>Data leaves your Mac only to these services: Stripe (purchases and license records), Vercel (hosting Ripple's server for licenses and bug reports), Resend (delivering bug reports you send), GitHub (hosting this website, app updates and the AMLL lyrics files), Google (our email provider, for support emails and bug reports you send us, and YouTube pictures), LRCLIB and NetEase Cloud Music (lyrics), Apple (song checks, covers and the captions speech model) and Spotify (artwork, and your Liked Songs and what plays next if you connect your account). Stripe, Vercel, Resend, GitHub, Google, Apple and Spotify may process data in the United States; where they do, they rely on the EU–US Data Privacy Framework or the European Commission's standard contractual clauses.</p>
         <p>NetEase Cloud Music is in China. The European Commission has no decision saying that China protects personal data as well as the EU does. NetEase receives the title and artist of the song, your IP address and the cookie described under Lyrics.</p>
 
         <h2>Legal basis and retention</h2>
@@ -100,7 +101,7 @@
           <li>Purchases, license activation and checks: performing our contract with you (Art. 6(1)(b) GDPR). Stripe keeps license and activation records with your subscription while it exists.</li>
           <li>Invoices: legal obligation (Art. 6(1)(c)), kept for as long as Austrian tax law requires (generally 7 years).</li>
           <li>Lyrics, artwork, song checks and update checks: our legitimate interest in providing the features you use (Art. 6(1)(f)); nothing is stored by us.</li>
-          <li>Support emails: our legitimate interest in answering you (Art. 6(1)(f)); kept while needed to help you, then deleted.</li>
+          <li>Support emails and bug reports: our legitimate interest in answering you and fixing problems (Art. 6(1)(f)); kept while needed for that, then deleted.</li>
           <li>Website server logs: GitHub's legitimate interest in delivering and securing the site (Art. 6(1)(f)).</li>
         </ul>
 
