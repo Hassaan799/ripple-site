@@ -32,7 +32,7 @@
 
         <p class="label">Privacy</p>
         <h1>Privacy policy</h1>
-        <p class="updated">Last updated 23 December 2026</p>
+        <p class="updated">Last updated 29 December 2026</p>
         <p>Ripple is built to keep your music on your Mac. This page explains exactly what the Ripple app and this website do with data, and what goes to the few services Ripple relies on.</p>
 
         <h2>Who is responsible</h2>
@@ -63,11 +63,12 @@
           <li><a href="https://music.163.com">NetEase Cloud Music</a>, a music service in China, gets the song's title and main artist to search for it, then the NetEase number of up to three matching songs to fetch their word-by-word lyrics.</li>
           <li>The <a href="https://github.com/amll-dev/amll-ttml-db">AMLL lyrics database</a> is a community collection stored on GitHub. Ripple downloads the file named after the song's Spotify track ID, or after a NetEase song number found in that search.</li>
         </ul>
-        <p>Each source also sees your IP address. Ripple sends no name, email or account. NetEase's server sets a cookie, an identifier that lasts up to ten years. Ripple keeps it and sends it back with later lyrics requests to NetEase, so NetEase can tell that they come from the same Mac.</p>
+        <p>Each source also sees your IP address. Ripple sends no name, email or account. Ripple doesn't keep or send back cookies from NetEase.</p>
         <p>A browser video with a title like "Artist - Song" is treated as a song, so its title is looked up even if it turns out to be something else. Lyrics that are found are saved on your Mac, for at most 500 songs, and reused for up to 180 days so replays don't need another request.</p>
 
         <h2>Podcasts, audiobooks and live captions</h2>
-        <p>While Ripple is set to follow podcasts and audiobooks, which it is at first, it doesn't send the titles of what you play in Apple Podcasts, Apple Books or the Spotify app to the lyrics sources or to Apple's search. In a browser, a short episode may be checked with Apple like any other video (above). Live captions are made on your Mac by macOS speech recognition. The sound and the words are not saved or sent anywhere. The first time, macOS may download the speech model for your language from Apple.</p>
+        <p>While Ripple is set to follow podcasts and audiobooks, which it is at first, it doesn't send the titles of what you play in Apple Podcasts, Apple Books or the Spotify app to the lyrics sources or to Apple's music search. In a browser, a short episode may be checked with Apple like any other video (above). Live captions are made on your Mac by macOS speech recognition. The sound and the words are not saved or sent anywhere. The first time, macOS may download the speech model for your language from Apple.</p>
+        <p>To show a podcast's words before they're said, Ripple sends the show's name to Apple's public podcast search, reads the show's public feed and downloads the episode from the show's host. Apple and the host see your IP address, and the host may count a download. The episode file is deleted once your Mac has read it, and the text is kept only in memory. Turn off Live captions in the Music settings to stop this. Audiobooks are never looked up.</p>
 
         <h2>Spotify account (optional)</h2>
         <p>If you choose to connect your Spotify account, Ripple uses it for the heart button (checking, adding or removing a song in your Liked Songs) and for the "Playing next" list on the lock screen. When you open that list, Ripple asks Spotify what plays next and downloads the covers from Spotify. Ripple doesn't save the list. You can also set up your own Spotify app for this; its Client ID is saved in Ripple's settings on your Mac.</p>
@@ -93,14 +94,14 @@
         <p>This website uses no cookies, analytics, tracking or advertising, and loads nothing from other companies. It is hosted on GitHub Pages; GitHub processes technical data such as your IP address to deliver the pages, as described in <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</p>
 
         <h2>Recipients and transfers</h2>
-        <p>Data leaves your Mac only to these services: Stripe (purchases and license records), Vercel (hosting Ripple's server for licenses and bug reports), Resend (delivering bug reports you send), GitHub (hosting this website, app updates and the AMLL lyrics files), Google (our email provider, for support emails and bug reports you send us, and YouTube pictures), LRCLIB and NetEase Cloud Music (lyrics), Apple (song checks, covers and the captions speech model) and Spotify (artwork, and your Liked Songs and what plays next if you connect your account). Stripe, Vercel, Resend, GitHub, Google, Apple and Spotify may process data in the United States; where they do, they rely on the EU–US Data Privacy Framework or the European Commission's standard contractual clauses.</p>
-        <p>NetEase Cloud Music is in China. The European Commission has no decision saying that China protects personal data as well as the EU does. NetEase receives the title and artist of the song, your IP address and the cookie described under Lyrics.</p>
+        <p>Data leaves your Mac only to these services: Stripe (purchases and license records), Vercel (hosting Ripple's server for licenses and bug reports), Resend (delivering bug reports you send), GitHub (hosting this website, app updates and the AMLL lyrics files), Google (our email provider, for support emails and bug reports you send us, and YouTube pictures), LRCLIB and NetEase Cloud Music (lyrics), Apple (song checks, covers, finding a podcast's public feed and the captions speech model), the podcast's own host (its feed and the episode) and Spotify (artwork, and your Liked Songs and what plays next if you connect your account). Stripe, Vercel, Resend, GitHub, Google, Apple and Spotify may process data in the United States; where they do, they rely on the EU–US Data Privacy Framework or the European Commission's standard contractual clauses.</p>
+        <p>NetEase Cloud Music is in China. The European Commission has no decision saying that China protects personal data as well as the EU does. NetEase receives the title and artist of the song and your IP address.</p>
 
         <h2>Legal basis and retention</h2>
         <ul>
           <li>Purchases, license activation and checks: performing our contract with you (Art. 6(1)(b) GDPR). Stripe keeps license and activation records with your subscription while it exists.</li>
           <li>Invoices: legal obligation (Art. 6(1)(c)), kept for as long as Austrian tax law requires (generally 7 years).</li>
-          <li>Lyrics, artwork, song checks and update checks: our legitimate interest in providing the features you use (Art. 6(1)(f)); nothing is stored by us.</li>
+          <li>Lyrics, artwork, song checks, podcast lookups and update checks: our legitimate interest in providing the features you use (Art. 6(1)(f)); nothing is stored by us.</li>
           <li>Support emails and bug reports: our legitimate interest in answering you and fixing problems (Art. 6(1)(f)); kept while needed for that, then deleted.</li>
           <li>Website server logs: GitHub's legitimate interest in delivering and securing the site (Art. 6(1)(f)).</li>
         </ul>
